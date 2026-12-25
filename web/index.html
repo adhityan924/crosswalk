@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crosswalk · Ridership studio</title><link rel="stylesheet" href="style.css"></head>
+<body><header>
+<div class="brand"><svg viewBox="0 0 40 36" aria-hidden="true"><path d="M3 29 15 6m-2 24L25 6M23 30 35 7" stroke="currentColor" stroke-width="7"/></svg>Crosswalk</div>
+<button id="guide">Import guide</button><button id="sample">Load example</button><button id="open" class="primary"><svg viewBox="0 0 24 24"><path d="M12 16V3m-6 6 6-6 6 6M4 15v5h16v-5"/></svg>Open CSV</button>
+<input id="file" type="file" accept=".csv,text/csv" hidden></header>
+<main>
+<div id="error" role="alert" hidden></div>
+<section class="overview">
+<div class="top"><div><h1>Verified bike rides</h1><strong id="rides"></strong></div>
+<div class="city" aria-hidden="true"><img src="ride.svg" alt=""></div>
+<div class="analyze"><div id="period"><button data-n="30">30 days</button><button data-n="90">90 days</button><button data-n="0" aria-pressed="true">All time</button></div>
+<div id="legend"><span>Daily rides</span><span>7-day average</span></div></div></div>
+<div id="graph" hidden>
+<div class="plot">
+<svg id="trend" viewBox="0 0 1100 200" preserveAspectRatio="none" aria-hidden="true"></svg>
+<div id="axis"></div><div id="hair"><i></i></div>
+<button id="point" title="Open this record in the inspector"></button>
+<input id="scrub" type="range" min="0" aria-label="Explore daily rides. Press Enter to inspect the selected record.">
+</div>
+<div id="dates"></div>
+</div>
+<div id="empty" hidden><h2></h2><p></p></div>
+<div class="summary"><span id="state" role="status"></span><span><b id="accepted"></b> accepted</span><span><b id="rejects"></b> for review</span>
+<button id="export"><svg viewBox="0 0 24 24"><path d="M12 3v13m-6-6 6 6 6-6M4 16v5h16v-5"/></svg>Download clean CSV</button></div>
+</section>
+<div class="grid">
+<section class="map">
+<div class="line"><h2>Field mapping</h2><button id="match"><svg viewBox="0 0 24 24"><path d="M2 6h3c6 0 7 12 13 12h4m-4-4 4 4-4 4M2 18h3q3 0 5-4m4-5q2-3 4-3h4m-4-4 4 4-4 4"/></svg>Auto-map</button></div>
+<div class="labels"><span id="name"></span><span>Reporting fields</span></div>
+<div class="mapping"><div id="sources"></div><svg id="wires" viewBox="0 0 200 240" preserveAspectRatio="none" aria-hidden="true"></svg><div id="targets"></div></div>
+<div class="line end"><span id="mapped"></span><button id="drift">Try a wrong mapping</button></div>
+</section>
+<section id="preview" tabindex="-1"><div class="line"><h2>Record inspector</h2><div class="actions"><button id="issues" aria-pressed="false">Needs review</button><button id="report">Export issues</button></div></div>
+<div id="size"></div>
+<div class="scroll"><table><thead><tr><th>Row</th><th>Service date</th><th>Casual</th><th>Members</th><th>Total</th><th>Validation</th></tr></thead><tbody id="rows"></tbody></table></div>
+<div class="line end"><span id="range"></span><div class="actions"><button id="prev">Previous</button><button id="next">Next</button></div></div>
+</section></div>
+<footer>Example from <a href="https://doi.org/10.24432/C5W894">UCI Bike Sharing</a> · Fanaee-T, 2013 · CC BY 4.0. Your files stay in this tab.</footer>
+</main>
+<dialog><button id="close">Close</button><h2>Import guide</h2><p>Use a comma-separated UTF-8 file with one record per day. The four destinations are an ISO date (YYYY-MM-DD) and three whole counts. Total rides must equal casual rides plus member rides.</p><p>Drag across the chart or use the arrow keys to select a day. Open the date label or press Enter to inspect its source row. The time window changes the chart and ride total. Validation and CSV exports always cover the full file.</p><p>The default file contains 731 historical days. Choose “Try a wrong mapping” to substitute the record ID for the total. Review the errors, then choose Auto-map to recover. The source file never changes.</p><p>Both records in a duplicate pair are held for review. Source record numbers count nonempty records after the header. Issue reports contain the four mapped values and reasons. No uploads, up to 2 MB, 20,000 records and 100 columns.</p></dialog>
+<script type="module" src="app.mjs"></script></body></html>
